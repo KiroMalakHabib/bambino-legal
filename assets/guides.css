@@ -61,3 +61,12 @@ footer a{color:var(--muted)}
 .tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--peach);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
 .vx-list{list-style:none;padding:0}
 .vx-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.f-in select{flex:1;min-width:0;width:100%;border:0;padding:12px;font:inherit;font-size:17px;background:transparent;color:var(--ink);min-height:48px}
+.f-in select:focus{outline:none}
+.ms-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.ms-nav a{padding:6px 12px;border-radius:999px;background:#F1EEFB;font-weight:700;text-decoration:none}
+.ms-age{scroll-margin-top:16px;border-radius:18px;padding:2px 0}
+.ms-age.hl{background:#FFF1EB;padding:4px 16px 12px;margin:0 -16px}
+.ms-age h3{font-size:17px;margin:18px 0 6px}
+.ms-list li{margin:4px 0}
+.ms-res p{margin:8px 0}
