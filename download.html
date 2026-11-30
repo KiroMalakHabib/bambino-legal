@@ -10,8 +10,13 @@
   <script>
     // Smart store redirect: one QR / link for both platforms.
     (function () {
-      var IOS = 'https://apps.apple.com/us/app/bambino-growth-tracker/id6818366470';
-      var src = new URLSearchParams(location.search).get('src') || 'qr';
+      // Apple provider token (App Store Connect → Analytics → Campaigns). Empty = plain App Store link.
+      var PT = '';
+      var src = (new URLSearchParams(location.search).get('src') || 'qr').toLowerCase()
+        .replace(/[^a-z0-9_]/g, '').slice(0, 40) || 'qr';
+      var IOS = PT
+        ? 'https://apps.apple.com/app/apple-store/id6818366470?pt=' + PT + '&ct=' + encodeURIComponent(src) + '&mt=8'
+        : 'https://apps.apple.com/us/app/bambino-growth-tracker/id6818366470';
       var ANDROID = 'https://play.google.com/store/apps/details?id=com.bambino.bambino' +
         '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=social');
       var ua = navigator.userAgent || '';
@@ -67,7 +72,7 @@
   </main>
   <script>
     var s = window.BAMBINO_STORES;
-    if (s) document.getElementById('android-link').href = s.android;
+    if (s) { document.getElementById('android-link').href = s.android; document.getElementById('ios-link').href = s.ios; }
     if (/^ar\b/i.test(navigator.language || '')) {
       document.documentElement.lang = 'ar';
       document.documentElement.dir = 'rtl';
