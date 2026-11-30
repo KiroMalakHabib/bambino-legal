@@ -11,7 +11,7 @@
     // Smart store redirect: one QR / link for both platforms.
     (function () {
       // Apple provider token (App Store Connect → Analytics → Campaigns). Empty = plain App Store link.
-      var PT = '';
+      var PT = '128960440';
       var src = (new URLSearchParams(location.search).get('src') || 'qr').toLowerCase()
         .replace(/[^a-z0-9_]/g, '').slice(0, 40) || 'qr';
       var IOS = PT
